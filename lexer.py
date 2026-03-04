@@ -10,7 +10,7 @@ Token_Specs = [
     ('WHITESPACE', r'[ \t\n]+'),
     ('COMMENT', r'\(\*.*?\*\)'),
     ('INT', r'[0-9]+'),
-    ('BOOL', r'\btrue|false\b'),
+    ('BOOLEAN', r'\btrue|false\b'),
     ("KEYWORD", r'\b(let|in|if|then|else|fun|rec|not)\b'),
     ('IDENTIFIER', r'[a-z][a-zA-Z0-9_]*'),
     ('OPERATORS', r'<=|>=|<>|&&|\|\||->|\+|-|\*|/|=|<|>'),
@@ -26,6 +26,9 @@ def tokenize(source_code):
     line_count = 1
     line_start = 0
     tok = []
+
+    if(source_code.count('(*') != source_code.count('*)')):
+        raise LexicalError("Unterminated comment")
 
     for match in re.finditer(token_rex, source_code):
         type = match.lastgroup

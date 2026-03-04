@@ -28,7 +28,7 @@ class BinaryOp():
 
 
     def __repr__(self):
-        return f'BinaryOp(\'{self.operator}\', {self.n1}, {self.n2}'
+        return f'BinaryOp(\'{self.operator}\', {self.n1}, {self.n2})'
     
 
 class UnaryOp():
@@ -38,6 +38,61 @@ class UnaryOp():
 
     
     def __repr__(self):
-        return f'UnaryOp(\'{self.operator}\', Variable({self.var}))'
+        return f'UnaryOp(\'{self.operator}\', {self.var})'
 
+
+class Let():
+    def __init__(self, recursive, name, parameter, boundex, bodyex):
+        self.recursive = recursive
+        self.name = name
+        self.parameter = parameter
+        self.boundex = boundex
+        self.bodyex = bodyex
+
+    def __repr__(self):
+        if(self.recursive):
+            return f'Let(rec ,{self.name}, {self.parameter}, {self.boundex}, {self.bodyex})'
+        
+        return f'Let({self.name}, {self.parameter}, {self.boundex}, {self.bodyex})'
+    
+
+class If():
+    def __init__(self, var, then_expression, else_expression):
+        self.var = var
+        self.then_expression = then_expression
+        self.else_expression = else_expression
+
+
+    def __repr__(self):
+        return f'If({self.var}, {self.then_expression}, {self.else_expression})'
+    
+
+
+class Fun():
+    def __init__(self, parameters, body_ex):
+        self.parameters = parameters
+        self.body_ex = body_ex
+
+
+    def __repr__(self):
+        return f'Fun({self.parameters}, {self.body_ex})'
+    
+
+
+class App():
+    def __init__(self, func_ex, arg_ex):
+        self.func_ex = func_ex
+        self.arg_ex = arg_ex
+
+
+    def __repr__(self):
+        return f'App({self.func_ex}, {self.arg_ex})'
+        
+        
+
+
+        
+
+
+        
 
